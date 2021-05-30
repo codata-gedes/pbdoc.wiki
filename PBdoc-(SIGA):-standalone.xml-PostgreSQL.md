@@ -192,7 +192,7 @@
         <subsystem xmlns="urn:jboss:domain:datasources:5.0">
             <datasources>
                 <datasource jndi-name="java:/jboss/datasources/SigaCpDS" pool-name="SigaCpDS" enabled="true" spy="true">
-                	<connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
+                    <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
                         <min-pool-size>1</min-pool-size>
@@ -202,12 +202,12 @@
                         <user-name>postgres</user-name>
                         <password>postgres</password>
                     </security>
-					<validation>
-						<valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
-						<validate-on-match>true</validate-on-match>
-						<background-validation>false</background-validation>
-						<exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
-					</validation>
+                    <validation>
+                        <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
+                        <validate-on-match>true</validate-on-match>
+                        <background-validation>false</background-validation>
+                        <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
+                    </validation>
                     <timeout>
                         <idle-timeout-minutes>5</idle-timeout-minutes>
                     </timeout>
@@ -224,11 +224,11 @@
                         <password>postgres</password>
                     </security>
                     <validation>
-						<valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
-						<validate-on-match>true</validate-on-match>
-						<background-validation>false</background-validation>
-						<exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
-					</validation>
+                        <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
+                        <validate-on-match>true</validate-on-match>
+                        <background-validation>false</background-validation>
+                        <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
+                    </validation>
                     <timeout>
                         <idle-timeout-minutes>5</idle-timeout-minutes>
                     </timeout>
@@ -245,11 +245,11 @@
                         <password>postgres</password>
                     </security>
                     <validation>
-						<valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
-						<validate-on-match>true</validate-on-match>
-						<background-validation>false</background-validation>
-						<exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
-					</validation>
+                        <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker" />
+                        <validate-on-match>true</validate-on-match>
+                        <background-validation>false</background-validation>
+                        <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter" />
+                    </validation>
                     <timeout>
                         <idle-timeout-minutes>5</idle-timeout-minutes>
                     </timeout>
@@ -259,7 +259,7 @@
                         <xa-datasource-class>org.h2.jdbcx.JdbcDataSource</xa-datasource-class>
                     </driver>
                     <driver name="postgresql" module="org.postgresql">
-                    	<xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
+                        <xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
                     </driver>
                 </drivers>
             </datasources>

@@ -65,7 +65,7 @@
         <property name="siga.smtp.auth.senha" value="siga"/>
         <property name="siga.smtp.debug" value="false"/>
         <property name="siga.smtp.usuario.remetente" value="Administrador do Siga&lt;siga@exemplo.com.br>"/>
-        <property name="siga.armazenamento.arquivo.tipo" value="BLOB"/>
+        <property name="siga.armazenamento.arquivo.tipo" value="TABELA"/>
         <property name="sigaex.upload.dir.temp" value="/tmp"/>
         <property name="siga.flyway.migrate" value="true"/>
         <property name="siga.flyway.db" value="postgresql"/>

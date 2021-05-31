@@ -5,7 +5,15 @@
 Ambientes homologados incluem sistemas Linux baseados em Debian (em desenvolvimento) e MUSL (para contêineres):
 
 - Debian: [Ubuntu 20.04 x86-64](https://releases.ubuntu.com/21.04/) e derivações (testado também no [Xubuntu 20.04 x86-64](https://xubuntu.org/release/21-04/) e no [Pop!_OS 20.04 x86-64](https://pop.system76.com));
+```sh
+sudo apt update
+sudo apt install busybox graphviz ttf-mscorefonts-installer
+```
+
 - MUSL: [Alpine Linux 3.13](https://hub.docker.com/_/alpine);
+```sh
+sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
+```
 
 ### Servidor de Aplicação
 

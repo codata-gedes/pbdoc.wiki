@@ -1,1 +1,30 @@
-#
+## Configuração de Ambiente Homologado
+
+### Sistema Operacional
+
+Ambientes homologados incluem sistemas Linux baseados em Debian (em desenvolvimento) e MUSL (para contêineres):
+
+- Debian: [Ubuntu 20.04 x86-64](https://releases.ubuntu.com/21.04/) e derivações (testado também no [Xubuntu 20.04 x86-64](https://xubuntu.org/release/21-04/) e no [Pop!_OS 20.04 x86-64](https://pop.system76.com));
+- MUSL: [Alpine Linux 3.13](https://hub.docker.com/_/alpine);
+
+### Servidor de Aplicação
+
+- [JBoss EAP 7.2](https://developers.redhat.com/content-gateway/file/jboss-eap-7.2.0.zip)
+
+### IDE
+
+- [Eclipse 2021‑03 R](https://www.eclipse.org/downloads/packages/release/2021-03/r/eclipse-ide-enterprise-java-and-web-developers)
+- [Spring Tools 4 (STS)](https://spring.io/tools)
+
+### PostgreSQL 13+
+
+- Criar um banco de dados no PostgreSQL. Nos nossos exemplos utilizamos o nome `pbdoc`;
+```sql
+CREATE DATABASE pbdoc;
+```
+- Dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação:
+```sql
+CREATE SCHEMA corporativo;
+CREATE SCHEMA siga;
+CREATE SCHEMA sigawf;
+```

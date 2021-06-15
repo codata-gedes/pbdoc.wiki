@@ -45,6 +45,12 @@ Argumentos `-Xms` e `-Xmx`
 
 ![Configuração da instância com JDK 8](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-3.png)
 
+#### Validadores Ativos
+
+Garantir que apenas os seguintes validadores estejam ativos. Os outros, desativar tanto no _build_ automático quanto no manual.
+
+![Validadores ativos](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-active-validators.png)
+
 ### PostgreSQL 13+
 
 - Criar um banco de dados no PostgreSQL. Nos nossos exemplos utilizamos o nome `pbdoc`;

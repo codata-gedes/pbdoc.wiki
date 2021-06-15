@@ -37,13 +37,13 @@ Argumentos `-Xms` e `-Xmx`
 ```
 
 #### Instalar adaptador JBoss EAP 7.2
-![Instalando adaptadores Red Hat](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-adapter.png)
+![Instalando adaptadores Red Hat](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-adapter.png)
 
-![Instalando adaptador Red Hat JBoss EAP 7.2](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-1.png)
+![Instalando adaptador Red Hat JBoss EAP 7.2](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-1.png)
 
-![Configuração local padrão](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-2.png)
+![Configuração local padrão](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-2.png)
 
-![Configuração da instância com JDK 8](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-3.png)
+![Configuração da instância com JDK 8](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-3.png)
 
 #### Validadores Ativos
 

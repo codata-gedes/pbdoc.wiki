@@ -43,14 +43,14 @@
         <property name="sigaex.webdav.senha" value="968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
         <property name="siga.recaptcha.key" value="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"/>
         <property name="siga.recaptcha.pwd" value="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"/>
-        <property name="siga.cabecalho.titulo" value="Justiça Federal"/>
-        <property name="siga.cabecalho.logo" value="/siga/imagens/logo-trf2-38px.png"/>
-        <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/brasaoColoridoTRF2.png"/>
-        <property name="sigaex.modelos.cabecalho.titulo" value="PODER JUDICIÁRIO"/>
-        <property name="sigaex.modelos.cabecalho.subtitulo" value="JUSTIÇA FEDERAL"/>
+        <property name="siga.cabecalho.titulo" value="PBdoc"/>
+        <property name="siga.cabecalho.logo" value="pbdoc-b.png"/>
+        <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/paraiba.png"/>
+        <property name="sigaex.modelos.cabecalho.titulo" value="Paraíba"/>
+        <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>
         <property name="siga.relat.brasao" value="brasao.png"/>
-        <property name="siga.relat.titulo" value="PODER JUDICIÁRIO"/>
-        <property name="siga.relat.subtitulo" value="JUSTIÇA FEDERAL"/>
+        <property name="siga.relat.titulo" value="Paraíba"/>
+        <property name="siga.relat.subtitulo" value="Governo do Estado"/>
         <property name="sigaex.carimbo.texto.superior" value="Justiça Federal"/>
         <property name="sigaex.redis.database" value="1"/>
         <property name="sigaex.redis.master.host" value="redisserver"/>
@@ -64,7 +64,7 @@
         <property name="siga.smtp.auth.usuario" value="siga"/>
         <property name="siga.smtp.auth.senha" value="siga"/>
         <property name="siga.smtp.debug" value="false"/>
-        <property name="siga.smtp.usuario.remetente" value="Administrador do Siga&lt;siga@exemplo.com.br>"/>
+        <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;pbdoc@codata.pb.gov.br&gt;"/>
         <property name="siga.armazenamento.arquivo.tipo" value="TABELA"/>
         <property name="sigaex.upload.dir.temp" value="/tmp"/>
         <property name="siga.flyway.migrate" value="true"/>
@@ -75,6 +75,9 @@
         <property name="sigaex.carimbo.url" value="https://ittrufusion.appspot.com/api/v1"/>
         <property name="sigaex.carimbo.public.key" value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllav1+eJ3w5Idge/vQ1zZSziGiuOUBviZhcw0JZ9Bg90zG7Uz3wFGQeKnG0DNTBKwjC3MHI7AZy4G+ji35J+gp+0aZLDkuwx17JDuJfuJe6gHRlfcm50McuLL0vaU5gQ2InAo7FssjuOuLp9c3FGBGmiDFK1vUhKwdvY14inYzrZaHSVsppSYX9zjnhQiQxRnLzFzkZsZkl/Orz2O9rvmJx048lcmnOiLvm3ge7Jq2KZHIYzdsw5F3VGtlhLFBZ49g6Rmp4ClgPtpwDOGj78oyJVxLW3XXN1VP1JnActFkNlmBNi+8cUZ8IX15j+FDOL9+tQR+FMC7wtHypshR5zVQIDAQAB"/>
         <property name="pdf.tamanho.maximo" value="50000000" />
+        <property name="siga.ambiente" value="desenv" />
+        <property name="siga.base.url" value="http://localhost:8080" />
+        <property name="sigaex.diretorio.armazenamento.arquivos" value="/home/user/.pbdoc" />
     </system-properties>
     <management>
         <security-realms>
@@ -574,7 +577,10 @@
                 </host>
             </server>
             <servlet-container name="default">
+                <!--
                 <jsp-config development="true"/>
+                -->
+                <jsp-config development="true" check-interval="1" modification-test-interval="1" recompile-on-fail="true" keep-generated="false" />
                 <websockets/>
             </servlet-container>
             <handlers>

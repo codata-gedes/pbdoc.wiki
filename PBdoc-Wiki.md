@@ -22,7 +22,19 @@ sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
 ### IDE
 
 - [Eclipse 2021‑03 R](https://www.eclipse.org/downloads/packages/release/2021-03/r/eclipse-ide-enterprise-java-and-web-developers)
-- [Spring Tools 4 (STS)](https://spring.io/tools)
+
+#### Alterar valores de configuração no `eclipse.ini`:
+Argumento `-vm` apontando para a JDK 11 (por padrão, o Eclipse vem apontando pra uma JRE e precisa ser alterado para JDK)
+```
+-vm
+/path/to/java/11/bin
+```
+
+Argumentos `-Xms` e `-Xmx`
+```
+-Xms2g
+-Xmx4g
+```
 
 ### PostgreSQL 13+
 

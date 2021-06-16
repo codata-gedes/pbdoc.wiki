@@ -62,4 +62,6 @@ CREATE DATABASE pbdoc;
 CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;
 CREATE SCHEMA sigawf;
+
+ALTER ROLE username SET search_path TO "corporativo", "siga", "sigawf", "public";
 ```

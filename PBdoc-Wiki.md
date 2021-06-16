@@ -63,5 +63,6 @@ CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;
 CREATE SCHEMA sigawf;
 
-ALTER ROLE username SET search_path TO "corporativo", "siga", "sigawf", "public";
+-- Assumindo que o usuário "postgres" é o usuário de acesso ao sistema, executar:
+ALTER ROLE postgres SET search_path TO "corporativo", "siga", "sigawf", "public";
 ```

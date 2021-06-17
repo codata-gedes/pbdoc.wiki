@@ -51,6 +51,13 @@ Garantir que apenas os seguintes validadores estejam ativos. Os outros, desativa
 
 ![Validadores ativos](https://raw.githubusercontent.com/michelrisucci-codata/pbdoc-assets/main/eclipse-active-validators.png)
 
+#### Módulos JBoss
+
+Configurar JBoss EAP 7.2 para carregar o módulo `siga-vraptor-module` como ZIP/WAR ao invés do padrão explodido.
+Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns arquivos de tags TLD nas pastas `META-INF` e `WEB-INF`.
+
+![Módulo siga-vraptor-module como ZIP/WAR](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-jboss-modules-siga-vraptor-module-as-zip.png)
+
 ### PostgreSQL 13+
 
 - Criar um banco de dados no PostgreSQL. Nos nossos exemplos utilizamos o nome `pbdoc`;

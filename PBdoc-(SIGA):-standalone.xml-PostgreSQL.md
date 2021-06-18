@@ -44,7 +44,7 @@
         <property name="siga.recaptcha.key" value="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"/>
         <property name="siga.recaptcha.pwd" value="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"/>
         <property name="siga.cabecalho.titulo" value="PBdoc"/>
-        <property name="siga.cabecalho.logo" value="pbdoc-b.png"/>
+        <property name="siga.cabecalho.logo" value="/siga/imagens/pbdoc-b.png"/>
         <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/paraiba.png"/>
         <property name="sigaex.modelos.cabecalho.titulo" value="Paraíba"/>
         <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>

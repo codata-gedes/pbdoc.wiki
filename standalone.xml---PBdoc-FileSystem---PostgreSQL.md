@@ -38,11 +38,11 @@
         <extension module="org.wildfly.extension.undertow"/>
     </extensions>
     <system-properties>
-        <property name="siga.jwt.secret" value="968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
-        <property name="siga.sinc.password" value="968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
-        <property name="sigaex.webdav.senha" value="968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
-        <property name="siga.recaptcha.key" value="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"/>
-        <property name="siga.recaptcha.pwd" value="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"/>
+        <property name="siga.jwt.secret" value="GUID-HML-968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
+        <property name="siga.sinc.password" value="GUID-HML-968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
+        <property name="sigaex.webdav.senha" value="GUID-HML-968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
+        <property name="siga.recaptcha.key" value="6LfVjNEZAAAAAKb0EH7HNaDVwsIevTC53yqy_EFz"/>
+        <property name="siga.recaptcha.pwd" value="6LfVjNEZAAAAAKb0EH7HNaDVwsIevTC53yqy_EFz"/>
         <property name="siga.cabecalho.titulo" value="PBdoc"/>
         <property name="siga.cabecalho.logo" value="/siga/imagens/pbdoc-b.png"/>
         <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/paraiba.png"/>
@@ -50,12 +50,12 @@
         <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>
         <property name="siga.relat.brasao" value="brasao.png"/>
         <property name="siga.relat.titulo" value="Paraíba"/>
-        <property name="siga.relat.subtitulo" value="Governo do Estado"/>
-        <property name="sigaex.carimbo.texto.superior" value="Justiça Federal"/>
+        <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
+        <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>
         <property name="sigaex.redis.database" value="1"/>
         <property name="sigaex.redis.master.host" value="redisserver"/>
         <property name="sigaex.redis.master.port" value="6379"/>
-        <property name="sigaex.redis.password" value="968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
+        <property name="sigaex.redis.password" value="GUID-HML-968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
         <property name="sigaex.redis.slave.host" value="redisserver"/>
         <property name="sigaex.redis.slave.port" value="6379"/>
         <property name="siga.smtp" value="emailserver"/>
@@ -198,8 +198,8 @@
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>1</min-pool-size>
-                        <max-pool-size>10</max-pool-size>
+                        <min-pool-size>24</min-pool-size>
+                        <max-pool-size>64</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -219,8 +219,8 @@
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>1</min-pool-size>
-                        <max-pool-size>10</max-pool-size>
+                        <min-pool-size>24</min-pool-size>
+                        <max-pool-size>64</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -240,8 +240,8 @@
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>1</min-pool-size>
-                        <max-pool-size>10</max-pool-size>
+                        <min-pool-size>24</min-pool-size>
+                        <max-pool-size>64</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -479,13 +479,13 @@
                     <core-threads count="50"/>
                     <queue-length count="50"/>
                     <max-threads count="50"/>
-                    <keepalive-time time="10" unit="seconds"/>
+                    <keepalive-time time="60" unit="seconds"/>
                 </short-running-threads>
                 <long-running-threads>
                     <core-threads count="50"/>
                     <queue-length count="50"/>
                     <max-threads count="50"/>
-                    <keepalive-time time="10" unit="seconds"/>
+                    <keepalive-time time="300" unit="seconds"/>
                 </long-running-threads>
             </default-workmanager>
             <cached-connection-manager/>
@@ -577,9 +577,7 @@
                 </host>
             </server>
             <servlet-container name="default">
-                <!--
-                <jsp-config development="true"/>
-                -->
+                <!-- Default: <jsp-config development="true"/> -->
                 <jsp-config development="true" check-interval="1" modification-test-interval="1" recompile-on-fail="true" keep-generated="false" />
                 <websockets/>
             </servlet-container>

@@ -1,3 +1,9 @@
+JBoss EAP 7.2 `standalone.xml` PBdoc:
+
+- Configurações padrão para ambiente de desenvolvimento: property `siga.ambiente` (valores válidos: `desenv`, `treina`, `homolo`, `prod`);
+- Despejo de arquivos no FileSystem: property `sigaex.diretorio.armazenamento.arquivos`;
+- Datasource com PostgreSQL;
+
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
 
@@ -77,7 +83,7 @@
         <property name="pdf.tamanho.maximo" value="50000000" />
         <property name="siga.ambiente" value="desenv" />
         <property name="siga.base.url" value="http://localhost:8080" />
-        <property name="sigaex.diretorio.armazenamento.arquivos" value="/home/user/.pbdoc" />
+        <property name="sigaex.diretorio.armazenamento.arquivos" value="/tmp/.pbdoc" />
     </system-properties>
     <management>
         <security-realms>

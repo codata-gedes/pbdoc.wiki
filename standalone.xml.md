@@ -1,6 +1,6 @@
 JBoss EAP 7.2 `standalone.xml` PBdoc:
 
-- Configurações padrão para ambiente de desenvolvimento: property `siga.ambiente` (valores válidos: `desenv`, `treina`, `homolo`, `prod`);
+- Configurações padrão para ambiente de desenvolvimento: property `siga.ambiente` (valores válidos: `desenv`, `treina`, `homolog` ou `prod`);
 - Despejo de arquivos no FileSystem: property `sigaex.diretorio.armazenamento.arquivos`;
 - Datasource com PostgreSQL;
 

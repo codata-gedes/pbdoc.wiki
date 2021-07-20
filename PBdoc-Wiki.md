@@ -36,6 +36,10 @@ Argumentos `-Xms` e `-Xmx`
 -Xmx4g
 ```
 
+### Projetos no Eclipse
+
+![Projetos abertos do Eclipse](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-opened-projects.png)
+
 #### Instalar adaptador JBoss EAP 7.2
 ![Instalando adaptadores Red Hat](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-adapter.png)
 

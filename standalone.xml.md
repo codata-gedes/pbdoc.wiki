@@ -58,12 +58,15 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.relat.titulo" value="Paraíba"/>
         <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
         <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>
+        <!-- REDIS - Otimização - Não necessário -->
+        <!--
         <property name="sigaex.redis.database" value="1"/>
         <property name="sigaex.redis.master.host" value="redisserver"/>
         <property name="sigaex.redis.master.port" value="6379"/>
         <property name="sigaex.redis.password" value="GUID-HML-968e9163-49a5-4e7b-8a1d-c200e0ec98a9"/>
         <property name="sigaex.redis.slave.host" value="redisserver"/>
         <property name="sigaex.redis.slave.port" value="6379"/>
+        -->
         <property name="siga.smtp" value="emailserver"/>
         <property name="siga.smtp.porta" value="1025"/>
         <property name="siga.smtp.auth" value="true"/>
@@ -578,18 +581,18 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                 <http-listener name="default" socket-binding="http" redirect-socket="https" enable-http2="true" max-post-size="50000000" />
                 <https-listener name="https" socket-binding="https" security-realm="ApplicationRealm" enable-http2="true"/>
                 <host name="default-host" alias="localhost">
-                    <location name="/" handler="welcome-content"/>
                     <http-invoker security-realm="ApplicationRealm"/>
+                    <filter-ref name="home" predicate="path('/')"/>
                 </host>
             </server>
+            <filters>
+                <rewrite name="home" target="/siga" redirect="true" />
+            </filters>
             <servlet-container name="default">
                 <!-- Default: <jsp-config development="true"/> -->
                 <jsp-config development="true" check-interval="1" modification-test-interval="1" recompile-on-fail="true" keep-generated="false" />
                 <websockets/>
             </servlet-container>
-            <handlers>
-                <file name="welcome-content" path="${jboss.home.dir}/welcome-content"/>
-            </handlers>
         </subsystem>
         <subsystem xmlns="urn:jboss:domain:webservices:2.0">
             <wsdl-host>${jboss.bind.address:127.0.0.1}</wsdl-host>

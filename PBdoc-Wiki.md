@@ -27,14 +27,14 @@ sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
 ### Driver JDBC
 
 - Criar subdiretórios do módulo PostgreSQL: `$JBOSS_HOME/modules/org/postgresql/main/`;
-- Efetuar o _download_ do [driver JDBC PostgreSQL](https://jdbc.postgresql.org/download/postgresql-9.4.1212.jre6.jar) e gravar como `$JBOSS_HOME/modules/org/postgresql/main/postgresql-jdbc.jar`;
+- Efetuar o _download_ do [driver JDBC PostgreSQL](https://jdbc.postgresql.org/download/postgresql-42.2.23.jar) e gravar como `$JBOSS_HOME/modules/org/postgresql/main/postgresql-42.2.23.jar`;
 - Criar arquivo `module.xml`, com o conteúdo abaixo, como `$JBOSS_HOME/modules/org/postgresql/main/module.xml`
 
 ```xml
 <?xml version="1.0"?>
 <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
   <resources>
-    <resource-root path="postgresql-jdbc.jar"/>
+    <resource-root path="postgresql-42.2.23.jar"/>
   </resources>
   <dependencies>
     <module name="javax.api"/>
@@ -105,7 +105,10 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 docker run --restart always -p 5432:5432 --shm-size 256m --name postgres-12 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d postgres:12-alpine
 ```
 
+- **IMPORTANTE: Etapas abaixo só são necessárias para novas instalações do sistema (PBdoc zerado). Em desenvolvimento, por padrão, utilizamos um _dump_ de produção que já vem com tudo configurado.**
+
 - Criar um banco de dados no PostgreSQL. Em desenvolvimento utilizamos o nome `pbdoc`;
+
 ```sql
 CREATE DATABASE pbdoc;
 ```

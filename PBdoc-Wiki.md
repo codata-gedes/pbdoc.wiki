@@ -15,9 +15,32 @@ sudo apt install busybox graphviz ttf-mscorefonts-installer
 sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
 ```
 
+### Java Development Kit (JDK)
+
+- [OpenJDK HotSpot 8](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot)
+
 ### Servidor de Aplicação
 
 - [JBoss EAP 7.2](https://developers.redhat.com/content-gateway/file/jboss-eap-7.2.0.zip)
+
+### Driver JDBC
+
+- Criar subdiretórios do módulo PostgreSQL: `$JBOSS_HOME/modules/org/postgresql/main/`;
+- Efetuar o _download_ do [driver JDBC PostgreSQL](https://jdbc.postgresql.org/download/postgresql-9.4.1212.jre6.jar) e gravar como `$JBOSS_HOME/modules/org/postgresql/main/postgresql-9.4.1212.jre6.jar`;
+- Criar arquivo `module.xml`, com o conteúdo abaixo, como `$JBOSS_HOME/modules/org/postgresql/main/module.xml`
+
+```xml
+<?xml version="1.0"?>
+<module xmlns="urn:jboss:module:1.1" name="org.postgresql">
+  <resources>
+    <resource-root path="postgresql-9.4.1212.jre6.jar"/>
+  </resources>
+  <dependencies>
+    <module name="javax.api"/>
+    <module name="javax.transaction.api"/>
+  </dependencies>
+</module>
+```
 
 ### IDE
 
@@ -49,6 +72,15 @@ Argumentos `-Xms` e `-Xmx`
 
 ![Configuração da instância com JDK 8](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-3.png)
 
+#### Alterando parâmetros de utilização de memória na execução do JBoss
+
+- Pode ser necessário aumentar um pouco a memória RAM disponível para o JBoss
+> Não existe uma regra exata sobre valores disponibilizados de memória RAM no sistema. Também nada impede que o servidor de aplicação consiga executar com menos memória RAM do que o informado aqui, desde que um mínimo necessário esteja disponível.
+> 
+> A título de informação, em desenvolvimento homologamos com a utilização dos seguintes parâmetros: `-Xms2g -Xmx4g -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m`. 
+
+![Parâmetros de utilização de memória do JBoss](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-jboss-launch-configurations.png)
+
 #### Validadores Ativos
 
 Garantir que apenas os seguintes validadores estejam ativos. Os outros, desativar tanto no _build_ automático quanto no manual.
@@ -62,9 +94,16 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 
 ![Módulo siga-vraptor-module como ZIP/WAR](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-jboss-modules-siga-vraptor-module-as-zip.png)
 
-### PostgreSQL 13+
+### PostgreSQL 12+
 
-- Criar um banco de dados no PostgreSQL. Nos nossos exemplos utilizamos o nome `pbdoc`;
+- Instanciação do PostgreSQL 12 com Docker:
+  - **ATENÇÃO: o comando vai mapear a porta 5432 do host. Se houver conflito com alguma instância local do PostgreSQL já em execução, alterar para outra porta como a 5433; ex.: `-p 5433:5432`**
+
+```sh
+docker run --restart always -p 5432:5432 --shm-size 256m --name postgres-12 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d postgres:12-alpine
+```
+
+- Criar um banco de dados no PostgreSQL. Em desenvolvimento utilizamos o nome `pbdoc`;
 ```sql
 CREATE DATABASE pbdoc;
 ```
@@ -73,7 +112,9 @@ CREATE DATABASE pbdoc;
 CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;
 CREATE SCHEMA sigawf;
+```
 
--- Assumindo que o usuário "postgres" é o usuário de acesso ao sistema, executar:
+- Assumindo que o usuário "postgres" é o usuário de acesso ao sistema, executar:
+```sql
 ALTER ROLE postgres SET search_path TO "corporativo", "siga", "sigawf", "public";
 ```

@@ -17,7 +17,8 @@ sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
 
 ### Java Development Kit (JDK)
 
-- [OpenJDK HotSpot 8](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot)
+- IDE: [OpenJDK HotSpot 11](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot)
+- Projeto: [OpenJDK HotSpot 8](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot)
 
 ### Servidor de Aplicação
 
@@ -26,14 +27,14 @@ sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
 ### Driver JDBC
 
 - Criar subdiretórios do módulo PostgreSQL: `$JBOSS_HOME/modules/org/postgresql/main/`;
-- Efetuar o _download_ do [driver JDBC PostgreSQL](https://jdbc.postgresql.org/download/postgresql-9.4.1212.jre6.jar) e gravar como `$JBOSS_HOME/modules/org/postgresql/main/postgresql-9.4.1212.jre6.jar`;
+- Efetuar o _download_ do [driver JDBC PostgreSQL](https://jdbc.postgresql.org/download/postgresql-9.4.1212.jre6.jar) e gravar como `$JBOSS_HOME/modules/org/postgresql/main/postgresql-jdbc.jar`;
 - Criar arquivo `module.xml`, com o conteúdo abaixo, como `$JBOSS_HOME/modules/org/postgresql/main/module.xml`
 
 ```xml
 <?xml version="1.0"?>
 <module xmlns="urn:jboss:module:1.1" name="org.postgresql">
   <resources>
-    <resource-root path="postgresql-9.4.1212.jre6.jar"/>
+    <resource-root path="postgresql-jdbc.jar"/>
   </resources>
   <dependencies>
     <module name="javax.api"/>
@@ -97,7 +98,8 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 ### PostgreSQL 12+
 
 - Instanciação do PostgreSQL 12 com Docker:
-  - **ATENÇÃO: o comando vai mapear a porta 5432 do host. Se houver conflito com alguma instância local do PostgreSQL já em execução, alterar para outra porta como a 5433; ex.: `-p 5433:5432`**
+
+> O comando abaixo vai mapear a porta 5432 do host. Se houver conflito com alguma instância local do PostgreSQL já em execução, alterar para outra porta como a 5433; ex.: `-p 5433:5432`
 
 ```sh
 docker run --restart always -p 5432:5432 --shm-size 256m --name postgres-12 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d postgres:12-alpine

@@ -58,7 +58,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.relat.titulo" value="Paraíba"/>
         <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
         <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>
-        <!-- REDIS - Otimização - Não necessário -->
+        <!-- REDIS: OTIMIZAÇÃO OPCIONAL -->
         <!--
         <property name="sigaex.redis.database" value="1"/>
         <property name="sigaex.redis.master.host" value="redisserver"/>
@@ -76,7 +76,9 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;pbdoc@codata.pb.gov.br&gt;"/>
         <property name="siga.armazenamento.arquivo.tipo" value="TABELA"/>
         <property name="sigaex.upload.dir.temp" value="/tmp"/>
-        <property name="siga.flyway.migrate" value="true"/>
+        <!-- Ativação do Flyway depende do ambiente: -->
+        <!-- O PBdoc não utiliza o Flyway em ambientes de produção, mas gravamos todos os scripts como referência -->
+        <property name="siga.flyway.migrate" value="false"/>
         <property name="siga.flyway.db" value="postgresql"/>
         <property name="siga.hibernate.dialect" value="br.gov.jfrj.siga.base.FixedPostgreSQL95Dialect"/>
         <property name="sigaex.assinador.externo.popup.url" value="https://ittrufusion.appspot.com"/>
@@ -160,19 +162,22 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                 <append value="true"/>
             </periodic-rotating-file-handler>
             <logger category="io.undertow.request">
-                <level name="OFF"/>
+                <level name="ERROR"/>
             </logger>
             <logger category="com.arjuna">
                 <level name="WARN"/>
             </logger>
             <logger category="org.jboss.as.config">
-                <level name="DEBUG"/>
+                <level name="INFO"/>
             </logger>
             <logger category="sun.rmi">
                 <level name="WARN"/>
             </logger>
             <logger category="jboss.jdbc.spy">
-                <level name="TRACE"/>
+                <level name="WARN"/>
+            </logger>
+            <logger category="org.apache.cxf">
+                <level name="INFO"/>
             </logger>
             <root-logger>
                 <level name="INFO"/>
@@ -494,7 +499,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                     <core-threads count="50"/>
                     <queue-length count="50"/>
                     <max-threads count="50"/>
-                    <keepalive-time time="300" unit="seconds"/>
+                    <keepalive-time time="360" unit="seconds"/>
                 </long-running-threads>
             </default-workmanager>
             <cached-connection-manager/>

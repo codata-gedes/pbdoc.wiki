@@ -1,7 +1,7 @@
 ## Como funciona?
 
 1. Usuário informa sua senha;
-2. Sistema gera hash MD5 da senha e valida se a senha é válida para o usuário;
+2. Sistema gera hash MD5 da senha e valida com o mesmo hash da senha do usuário;
 3. Enviada solicitação de geração de HASH para a API do Ittrufusion https://ittrufusion.appspot.com;
 4. Ittrufusion envia JSON com dados do estado do documento:
 

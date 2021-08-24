@@ -50,6 +50,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.recaptcha.key" value="6LfVjNEZAAAAAKb0EH7HNaDVwsIevTC53yqy_EFz"/>
         <property name="siga.recaptcha.pwd" value="6LfVjNEZAAAAAKb0EH7HNaDVwsIevTC53yqy_EFz"/>
         <property name="siga.cabecalho.titulo" value="PBdoc"/>
+        <property name="siga.doc.acesso.limitado" value=true/>
         <property name="siga.cabecalho.logo" value="/siga/imagens/pbdoc-b.png"/>
         <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/paraiba.png"/>
         <property name="sigaex.modelos.cabecalho.titulo" value="Paraíba"/>

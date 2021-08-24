@@ -95,6 +95,14 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 
 ![Módulo siga-vraptor-module como ZIP/WAR](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-jboss-modules-siga-vraptor-module-as-zip.png)
 
+#### Aplicações de terceiros no JBoss
+
+É necessário adicionar as seguintes aplicações de terceiros na pasta `$JBOSS_HOME/standalone/deployments`:
+
+- [CKEditor 1.1](https://github.com/projeto-siga/siga-docker/releases/download/v1.1/ckeditor.war)
+- [BlucService 2.3.6](https://github.com/assijus/blucservice/releases/download/v2.3.6/blucservice.war)
+- [VizService 1.0.0.0](https://github.com/projeto-siga/vizservice/releases/download/v1.0.0.0/vizservice.war)
+
 ### PostgreSQL 12+
 
 - Instanciação do PostgreSQL 12 com Docker:

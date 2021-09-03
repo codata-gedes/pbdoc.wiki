@@ -59,7 +59,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.relat.titulo" value="Paraíba"/>
         <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
         <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>
-        <!-- REDIS: OTIMIZAÇÃO OPCIONAL -->
+
+        <!-- Redis (cache opcional utilizada na API) -->
         <!--
         <property name="sigaex.redis.database" value="1"/>
         <property name="sigaex.redis.master.host" value="redisserver"/>
@@ -68,6 +69,9 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="sigaex.redis.slave.host" value="redisserver"/>
         <property name="sigaex.redis.slave.port" value="6379"/>
         -->
+        <!-- /Redis (cache opcional utilizada na API) -->
+
+        <!-- Configuração de envios de e-mail -->
         <property name="siga.smtp" value="emailserver"/>
         <property name="siga.smtp.porta" value="1025"/>
         <property name="siga.smtp.auth" value="true"/>
@@ -75,18 +79,29 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.smtp.auth.senha" value="siga"/>
         <property name="siga.smtp.debug" value="false"/>
         <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;pbdoc@codata.pb.gov.br&gt;"/>
+        <!-- /Configuração de envios de e-mail -->
+
         <property name="siga.armazenamento.arquivo.tipo" value="TABELA"/>
         <property name="sigaex.upload.dir.temp" value="/tmp"/>
-        <!-- Ativação do Flyway depende do ambiente: -->
-        <!-- O PBdoc não utiliza o Flyway em ambientes de produção, mas gravamos todos os scripts como referência -->
+
+        <!-- Flyway -->
         <property name="siga.flyway.migrate" value="false"/>
         <property name="siga.flyway.db" value="postgresql"/>
+        <!-- /Flyway -->
+
         <property name="siga.hibernate.dialect" value="br.gov.jfrj.siga.base.FixedPostgreSQL95Dialect"/>
+
+        <!-- Assinatura digital de documentos -->
         <property name="sigaex.assinador.externo.popup.url" value="https://ittrufusion.appspot.com"/>
         <property name="sigaex.carimbo.sistema" value="siga-docker"/>
         <property name="sigaex.carimbo.url" value="https://ittrufusion.appspot.com/api/v1"/>
         <property name="sigaex.carimbo.public.key" value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllav1+eJ3w5Idge/vQ1zZSziGiuOUBviZhcw0JZ9Bg90zG7Uz3wFGQeKnG0DNTBKwjC3MHI7AZy4G+ji35J+gp+0aZLDkuwx17JDuJfuJe6gHRlfcm50McuLL0vaU5gQ2InAo7FssjuOuLp9c3FGBGmiDFK1vUhKwdvY14inYzrZaHSVsppSYX9zjnhQiQxRnLzFzkZsZkl/Orz2O9rvmJx048lcmnOiLvm3ge7Jq2KZHIYzdsw5F3VGtlhLFBZ49g6Rmp4ClgPtpwDOGj78oyJVxLW3XXN1VP1JnActFkNlmBNi+8cUZ8IX15j+FDOL9+tQR+FMC7wtHypshR5zVQIDAQAB"/>
+        <!-- /Assinatura digital de documentos -->
+
+        <!-- Tamanho limite para upload de documentos externos -->
         <property name="sigaex.pdf.tamanho.maximo" value="10000000" />
+        <!-- /Tamanho limite para upload de documentos externos -->
+
         <property name="siga.ambiente" value="desenv" />
         <property name="siga.base.url" value="http://localhost:8080" />
         <property name="sigaex.diretorio.armazenamento.arquivos" value="/tmp/.pbdoc" />

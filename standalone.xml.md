@@ -78,7 +78,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.smtp.auth.usuario" value="siga"/>
         <property name="siga.smtp.auth.senha" value="siga"/>
         <property name="siga.smtp.debug" value="false"/>
-        <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;pbdoc@codata.pb.gov.br&gt;"/>
+        <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;siga@codata.pb.gov.br&gt;"/>
         <!-- /Configuração de envios de e-mail -->
 
         <property name="siga.armazenamento.arquivo.tipo" value="TABELA"/>
@@ -178,7 +178,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                 <append value="true"/>
             </periodic-rotating-file-handler>
             <logger category="io.undertow.request">
-                <level name="ERROR"/>
+                <level name="INFO"/>
             </logger>
             <logger category="com.arjuna">
                 <level name="WARN"/>
@@ -187,13 +187,13 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                 <level name="INFO"/>
             </logger>
             <logger category="sun.rmi">
-                <level name="WARN"/>
+                <level name="INFO"/>
             </logger>
             <logger category="jboss.jdbc.spy">
                 <level name="WARN"/>
             </logger>
             <logger category="org.apache.cxf">
-                <level name="INFO"/>
+                <level name="WARN"/>
             </logger>
             <root-logger>
                 <level name="INFO"/>
@@ -228,8 +228,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>24</min-pool-size>
-                        <max-pool-size>64</max-pool-size>
+                        <min-pool-size>8</min-pool-size>
+                        <max-pool-size>16</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -249,8 +249,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>24</min-pool-size>
-                        <max-pool-size>64</max-pool-size>
+                        <min-pool-size>8</min-pool-size>
+                        <max-pool-size>16</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -270,8 +270,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                     <connection-url>jdbc:postgresql://localhost:5432/pbdoc</connection-url>
                     <driver>postgresql</driver>
                     <pool>
-                        <min-pool-size>24</min-pool-size>
-                        <max-pool-size>64</max-pool-size>
+                        <min-pool-size>8</min-pool-size>
+                        <max-pool-size>16</max-pool-size>
                     </pool>
                     <security>
                         <user-name>postgres</user-name>
@@ -515,7 +515,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
                     <core-threads count="50"/>
                     <queue-length count="50"/>
                     <max-threads count="50"/>
-                    <keepalive-time time="360" unit="seconds"/>
+                    <keepalive-time time="300" unit="seconds"/>
                 </long-running-threads>
             </default-workmanager>
             <cached-connection-manager/>

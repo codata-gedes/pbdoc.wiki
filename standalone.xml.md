@@ -99,7 +99,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <!-- /Assinatura digital de documentos -->
 
         <!-- Tamanho limite para upload de documentos externos -->
-        <property name="sigaex.pdf.tamanho.maximo" value="10000000" />
+        <property name="sigaex.pdf.tamanho.maximo" value="10485760" />
         <!-- /Tamanho limite para upload de documentos externos -->
 
         <property name="siga.ambiente" value="desenv" />

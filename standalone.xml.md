@@ -86,7 +86,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="sigaex.carimbo.sistema" value="siga-docker"/>
         <property name="sigaex.carimbo.url" value="https://ittrufusion.appspot.com/api/v1"/>
         <property name="sigaex.carimbo.public.key" value="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAllav1+eJ3w5Idge/vQ1zZSziGiuOUBviZhcw0JZ9Bg90zG7Uz3wFGQeKnG0DNTBKwjC3MHI7AZy4G+ji35J+gp+0aZLDkuwx17JDuJfuJe6gHRlfcm50McuLL0vaU5gQ2InAo7FssjuOuLp9c3FGBGmiDFK1vUhKwdvY14inYzrZaHSVsppSYX9zjnhQiQxRnLzFzkZsZkl/Orz2O9rvmJx048lcmnOiLvm3ge7Jq2KZHIYzdsw5F3VGtlhLFBZ49g6Rmp4ClgPtpwDOGj78oyJVxLW3XXN1VP1JnActFkNlmBNi+8cUZ8IX15j+FDOL9+tQR+FMC7wtHypshR5zVQIDAQAB"/>
-        <property name="pdf.tamanho.maximo" value="50000000" />
+        <property name="sigaex.pdf.tamanho.maximo" value="10000000" />
         <property name="siga.ambiente" value="desenv" />
         <property name="siga.base.url" value="http://localhost:8080" />
         <property name="sigaex.diretorio.armazenamento.arquivos" value="/tmp/.pbdoc" />

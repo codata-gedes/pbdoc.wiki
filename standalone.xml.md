@@ -77,6 +77,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.smtp.auth" value="true"/>
         <property name="siga.smtp.auth.usuario" value="siga"/>
         <property name="siga.smtp.auth.senha" value="siga"/>
+        <property name="siga.smtp.starttls.enable" value="false" />
         <property name="siga.smtp.debug" value="false"/>
         <property name="siga.smtp.usuario.remetente" value="Administrador do PBdoc&lt;siga@codata.pb.gov.br&gt;"/>
         <!-- /Configuração de envios de e-mail -->

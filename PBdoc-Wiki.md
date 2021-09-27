@@ -54,8 +54,8 @@ Passos:
 
 Copiar as chaves para o `standalone.xml` nas seguintes propriedades:
 
-- siga.recaptcha.key
-- siga.recaptcha.key
+- `siga.recaptcha.key`
+- `siga.recaptcha.pwd`
 
 Vale ressaltar que o ideal é ter uma par de chaves para ambiente de desenvolviemento
 

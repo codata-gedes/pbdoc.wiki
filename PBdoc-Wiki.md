@@ -42,23 +42,19 @@ sudo apk --update --no-cache add busybox-extras graphviz ttf-freefont
   </dependencies>
 </module>
 ```
-### Setup reCAPTCHA
 
-Para validar documentos, por exemplo, via opção 'Gerar Protocolo', é preciso criar chaves e configurar o `standalone.xml`
-No PBDoc, trabalhamos com versão v2
+### Setup reCAPTCHA v2
 
-Passos:
- 1. Acessar https://www.google.com/recaptcha/admin/create
- 2. Configurar tipo para reCAPTCHA v2
- 3. Configurar os campos domínio e etiqueta como `localhost`
+Para validar documentos na opção "Gerar Protocolo", é preciso criar chaves e configurar o `standalone.xml`.
+
+- Acessar https://www.google.com/recaptcha/admin/create;
+- Configurar tipo para reCAPTCHA v2;
+- Configurar os campos domínio e etiqueta (para ambiente loca, como `localhost`);
 
 Copiar as chaves para o `standalone.xml` nas seguintes propriedades:
 
 - `siga.recaptcha.key`
 - `siga.recaptcha.pwd`
-
-Vale ressaltar que o ideal é ter uma par de chaves para ambiente de desenvolviemento
-
 
 ### IDE
 

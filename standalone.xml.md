@@ -56,7 +56,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="sigaex.modelos.cabecalho.titulo" value="Paraíba"/>
         <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>
         <property name="sigaex.pdf.visualizador" value="default" />
-        <property name="siga.relat.brasao" value="brasao.png"/>
+        <property name="siga.relat.brasao" value="paraiba.png"/>
         <property name="siga.relat.titulo" value="Paraíba"/>
         <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
         <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>

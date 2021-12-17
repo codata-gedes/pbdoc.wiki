@@ -106,6 +106,14 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
 
         <property name="siga.ambiente" value="desenv" />
         <property name="siga.base.url" value="http://localhost:8080" />
+
+        <!-- URL serviços chamados via WS (como o GiService de login) -->
+        <!--
+        <property name="siga.service.endpoint" value="http://localhost:8080/siga/servicos/GiService?wsdl" />
+        <property name="siga.service.url" value="http://localhost:8080/siga/servicos/GiService" />
+        -->
+        <!-- /URL serviços chamados via WS (como o GiService de login) -->
+
         <property name="siga.favicon" value="/siga/imagens/pbdoc-favicon.ico" />
         <property name="sigaex.diretorio.armazenamento.arquivos" value="/tmp/.pbdoc" />
     </system-properties>

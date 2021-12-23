@@ -105,12 +105,21 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <!-- /Tamanho limite para upload de documentos externos -->
 
         <property name="siga.ambiente" value="desenv" />
-        <property name="siga.base.url" value="http://localhost:8080" />
+        <property name="siga.base.url" value="http://127.0.0.1:8080" />
 
-        <!-- URL serviços chamados via WS (como o GiService de login) -->
+        <!-- URL serviços chamados via WS (opcionais) -->
         <!--
-        <property name="siga.service.endpoint" value="http://localhost:8080/siga/servicos/GiService?wsdl" />
-        <property name="siga.service.url" value="http://localhost:8080/siga/servicos/GiService" />
+        <property name="siga.service.endpoint" value="http://127.0.0.1:8080/siga/servicos/GiService?wsdl" />
+        <property name="siga.service.url" value="http://127.0.0.1:8080/siga/servicos/GiService" />
+
+        <property name="sigaex.service.endpoint" value="http://127.0.0.1:8080/sigaex/servicos/ExService?wsdl" />
+        <property name="sigaex.service.url" value="http://127.0.0.1:8080//sigaex/servicos/ExService" />
+
+        <property name="sigawf.service.endpoint" value="http://127.0.0.1:8080/sigawf/servicos/WfService?wsdl" />
+        <property name="sigawf.service.url" value="http://127.0.0.1:8080/sigawf/servicos/WfService" />
+
+        <property name="sigagc.service.endpoint" value="http://127.0.0.1:8080/sigagc/servicos/GcService?wsdl" />
+        <property name="sigagc.service.url" value="http://127.0.0.1:8080/sigagc/servicos/GcService" />
         -->
         <!-- /URL serviços chamados via WS (como o GiService de login) -->
 

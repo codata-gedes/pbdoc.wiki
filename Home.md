@@ -126,19 +126,32 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 docker run --restart always -p 5432:5432 --shm-size 256m --name postgres-12 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d postgres:12-alpine
 ```
 
-- **IMPORTANTE: Etapas abaixo só são necessárias para novas instalações do sistema (PBdoc zerado). Em desenvolvimento, por padrão, utilizamos um _dump_ de produção que já vem com tudo configurado.**
+- **IMPORTANTE: Etapas abaixo só são necessárias para novas instalações do sistema (PBdoc zerado). Em desenvolvimento, por padrão, utilizamos um _DUMP_ de produção que já vem com tudo configurado.**
 
 - Criar um banco de dados no PostgreSQL. Em desenvolvimento utilizamos o nome `pbdoc`;
 
 ```sql
 CREATE DATABASE pbdoc;
 ```
-- Dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação:
+
+- Restauração de _DUMP_ SQL a partir do comando `psql`:
+```sh
+psql -h localhost -p 5432 -U postgres -d pbdoc -f dumpfile.sql
+```
+
+- Restauração de _DUMP_ binário a partir do comando `pg_restore`:
+```sh
+pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dmp
+```
+
+- Dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação (se for inicializar a aplicação sem _DUMP_:
 ```sql
 CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;
 CREATE SCHEMA sigawf;
 ```
+
+
 
 - Assumindo que o usuário "postgres" é o usuário de acesso ao sistema, executar:
 ```sql

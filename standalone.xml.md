@@ -105,7 +105,10 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <!-- /Tamanho limite para upload de documentos externos -->
 
         <property name="siga.ambiente" value="desenv" />
-        <property name="siga.base.url" value="http://127.0.0.1:8080" />
+        <!-- URL externa para redirects -->
+        <property name="siga.base.url" value="http://127.0.0.1:8080"
+        <!-- URL interna para uso em chamadas entre serviços no mesmo POD -->
+        <property name="siga.local.base.url" value="http://127.0.0.1:8080" />
 
         <!-- URL serviços chamados via WS (opcionais porque existe autodetecção) -->
         <!--

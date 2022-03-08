@@ -106,7 +106,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
 
         <property name="siga.ambiente" value="desenv" />
         <!-- URL externa para redirects -->
-        <property name="siga.base.url" value="http://127.0.0.1:8080"
+        <property name="siga.base.url" value="http://127.0.0.1:8080" />
         <!-- URL interna para uso em chamadas entre serviços no mesmo POD -->
         <property name="siga.local.base.url" value="http://127.0.0.1:8080" />
 

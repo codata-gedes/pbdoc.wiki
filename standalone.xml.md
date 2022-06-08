@@ -57,8 +57,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>
         <property name="sigaex.pdf.visualizador" value="default" />
         <property name="siga.relat.brasao" value="paraiba.png"/>
-        <property name="siga.relat.titulo" value="Paraíba"/>
-        <property name="siga.relat.subtitulo" value="Governo do Estado da Paraíba"/>
+        <property name="siga.relat.titulo" value="PBdoc"/>
+        <property name="siga.relat.subtitulo" value="Sistema de Gestão Documental"/>
         <property name="sigaex.carimbo.texto.superior" value="Governo do Estado da Paraíba"/>
 
         <!-- Redis (cache opcional utilizada na API) -->

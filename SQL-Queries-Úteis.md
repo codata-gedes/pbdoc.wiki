@@ -1,4 +1,4 @@
-### Queries Úteis
+### SQL Queries Úteis
 
 #### Alterar senha de usuários
 

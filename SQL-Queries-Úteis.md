@@ -51,3 +51,29 @@ WHERE id_pessoa IN (
 UPDATE cp_identidade
 SET senha_identidade = 'e10adc3949ba59abbe56e057f20f883e' -- HASH MD5 DE '123456'
 ```
+
+#### Procurar todas as movimentações de um documento pelo seu código interno
+
+```sql
+SELECT
+  cpou.sigla_orgao_usu || '-' || exfd.sigla_forma_doc || '-' || exd.ano_emissao || '/' || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') "numero_processo"
+ ,cpou.sigla_orgao_usu
+ ,exfd.sigla_forma_doc
+ ,TO_CHAR(exmv.dt_mov, 'YYYY')
+ ,exmv.id_mov
+FROM ex_movimentacao exmv
+  INNER JOIN dp_lotacao dpl
+    ON dpl.id_lotacao = exmv.id_lota_titular
+  INNER JOIN cp_orgao_usuario cpou
+    ON cpou.id_orgao_usu = dpl.id_orgao_usu
+  INNER JOIN ex_mobil exmb
+    ON exmb.id_mobil = exmv.id_mobil
+  INNER JOIN ex_documento exd
+    ON exd.id_doc = exmb.id_doc
+  INNER JOIN ex_forma_documento exfd
+    ON exfd.id_forma_doc = exd.id_forma_doc
+WHERE
+  -- CÓDIGO DO DOCUMENTO ORIGINAL; EX.: "SEG-OFI-2022/00058"
+  cpou.sigla_orgao_usu || '-' || exfd.sigla_forma_doc || '-' || exd.ano_emissao || '/' || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') = 'LOT-TPD-AAAA/NNNNN'
+ORDER BY exmv.id_mov DESC
+```

@@ -56,11 +56,31 @@ SET senha_identidade = 'e10adc3949ba59abbe56e057f20f883e' -- HASH MD5 DE '123456
 
 ```sql
 SELECT
-  cpou.sigla_orgao_usu || '-' || exfd.sigla_forma_doc || '-' || exd.ano_emissao || '/' || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') "numero_processo"
+  cpou.sigla_orgao_usu || '-'
+    || exfd.sigla_forma_doc || '-'
+    || exd.ano_emissao || '/'
+    || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') "numero_processo"
  ,cpou.sigla_orgao_usu
  ,exfd.sigla_forma_doc
  ,TO_CHAR(exmv.dt_mov, 'YYYY')
+ ,exmv.conteudo_tp_mov
  ,exmv.id_mov
+ ,CASE
+    WHEN exmv.conteudo_tp_mov IS NOT NULL
+    THEN 'ANEXOS/'
+      || cpou.sigla_orgao_usu || '/'
+      || exfd.sigla_forma_doc || '/'
+      || exd.ano_emissao || '/'
+      || exmv.id_mov::TEXT
+      || '.zip'
+  END "arquivo_anexo"
+ ,exd.id_doc
+ ,'DOCUMENTOS/'
+    || cpou.sigla_orgao_usu || '/'
+    || exfd.sigla_forma_doc || '/'
+    || exd.ano_emissao || '/'
+    || exd.id_doc::TEXT
+    || '.zip' "arquivo_documento"
 FROM ex_movimentacao exmv
   INNER JOIN dp_lotacao dpl
     ON dpl.id_lotacao = exmv.id_lota_titular
@@ -73,7 +93,13 @@ FROM ex_movimentacao exmv
   INNER JOIN ex_forma_documento exfd
     ON exfd.id_forma_doc = exd.id_forma_doc
 WHERE
-  -- CÓDIGO DO DOCUMENTO ORIGINAL; EX.: "SEG-OFI-2022/00058"
-  cpou.sigla_orgao_usu || '-' || exfd.sigla_forma_doc || '-' || exd.ano_emissao || '/' || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') = 'LOT-TPD-AAAA/NNNNN'
+  cpou.sigla_orgao_usu
+    || '-'
+    || exfd.sigla_forma_doc
+    || '-'
+    || exd.ano_emissao
+    || '/'
+    || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') = 'LOT-TPD-AAAA/NNNNN' -- EX.: "SEG-OFI-2022/00058"
+  AND exmv.conteudo_tp_mov IS NOT NULL
 ORDER BY exmv.id_mov DESC
 ```

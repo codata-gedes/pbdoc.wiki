@@ -128,7 +128,7 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
 
         <property name="sigaex.diretorio.armazenamento.arquivos" value="/tmp/.pbdoc" />
         <property name="siga.favicon" value="/siga/imagens/pbdoc-favicon.ico" />
-        <property name="siga.pagina.inicial.url" value="https://pbdoc.pb.gov.br/sigaex/app/mesa"/>
+        <property name="siga.pagina.inicial.url" value="http://localhost:8080/sigaex/app/mesa"/>
         <property name="siga.base.teste" value="true" />
     </system-properties>
     <management>

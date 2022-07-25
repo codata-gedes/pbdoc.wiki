@@ -4,7 +4,6 @@
 
 ```sql
 -- Considerando um usuário 'José da Silva', vamos procurar com ILIKE '%jose%silva%' sem acentos
-
 SELECT
   dpp.sesb_pessoa || dpp.matricula "Código"
  ,dpp.nome_pessoa
@@ -17,7 +16,6 @@ FROM dp_pessoa dpp
 WHERE dpp.nome_pessoa_ai ILIKE '%jose%silva%'
   AND cpi.his_ativo = 1 -- Ativos
   AND dpp.data_fim_pessoa is null -- Não expirados
-;
 ```
 
 #### Alterar senha de usuários

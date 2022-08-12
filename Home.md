@@ -116,6 +116,18 @@ Isso se faz necessário porque o empacotamento deste módulo reorganiza alguns a
 - [BlucService 2.3.6](https://github.com/assijus/blucservice/releases/download/v2.3.6/blucservice.war)
 - [VizService 1.0.0.0](https://github.com/projeto-siga/vizservice/releases/download/v1.0.0.0/vizservice.war)
 
+#### Adicionando logs de queries no JPA
+
+Garantir que as propriedades `hibernate.show_sql` e `hibernate.format_sql` estão setadas como `true` nos arquivos:
+
+- `siga/src/main/webapp/META-INF/persistence.xml`
+- `siga-ex/src/main/resources/META-INF/persistence.xml`
+
+```xml
+<property name="hibernate.show_sql" value="true" />
+<property name="hibernate.format_sql" value="true" />
+```
+
 ### PostgreSQL 12+
 
 - Instanciação do PostgreSQL 12 com Docker:
@@ -150,8 +162,6 @@ CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;
 CREATE SCHEMA sigawf;
 ```
-
-
 
 - Assumindo que o usuário "postgres" é o usuário de acesso ao sistema, executar:
 ```sql

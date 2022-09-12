@@ -50,7 +50,36 @@ UPDATE cp_identidade
 SET senha_identidade = 'e10adc3949ba59abbe56e057f20f883e' -- HASH MD5 DE '123456'
 ```
 
-#### Buscar Anexos de um Documento pelo seu Código Interno
+#### Buscar Documento pelo seu código interno `LOT-TPD-AAAA/NNNNN`
+
+```sql
+SELECT
+  cpou.sigla_orgao_usu || '-'
+    || exfd.sigla_forma_doc || '-'
+    || TO_CHAR(exd.dt_reg_doc, 'YYYY') || '/'
+    || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') "numero_processo"
+ ,exd.id_doc
+ ,'DOCUMENTOS/'
+    || cpou.sigla_orgao_usu || '/'
+    || exfd.sigla_forma_doc || '/'
+    || exd.ano_emissao || '/'
+    || exd.id_doc::TEXT
+    || '.zip' "arquivo_documento"
+FROM siga.ex_documento exd
+  INNER JOIN siga.ex_forma_documento exfd
+    ON exfd.id_forma_doc = exd.id_forma_doc
+  INNER JOIN corporativo.dp_lotacao dpl
+    ON dpl.id_lotacao = exd.id_lota_titular
+  INNER JOIN corporativo.cp_orgao_usuario cpou
+    ON cpou.id_orgao_usu = dpl.id_orgao_usu
+WHERE
+  cpou.sigla_orgao_usu || '-'
+    || exfd.sigla_forma_doc || '-'
+    || TO_CHAR(exd.dt_reg_doc, 'YYYY') || '/'
+    || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') = 'LOT-TPD-AAAA/NNNNN' -- EX.: "SEG-OFI-2022/00058"
+```
+
+#### Buscar Anexos de um Documento pelo seu código interno `LOT-TPD-AAAA/NNNNN`
 
 ```sql
 SELECT
@@ -60,7 +89,7 @@ SELECT
     || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') "numero_processo"
  ,cpou.sigla_orgao_usu
  ,exfd.sigla_forma_doc
- ,TO_CHAR(exmv.dt_mov, 'YYYY')
+ ,TO_CHAR(exmv.dt_mov, 'YYYY') "ano"
  ,exmv.conteudo_tp_mov
  ,exmv.id_mov
  ,CASE
@@ -91,12 +120,9 @@ FROM ex_movimentacao exmv
   INNER JOIN ex_forma_documento exfd
     ON exfd.id_forma_doc = exd.id_forma_doc
 WHERE
-  cpou.sigla_orgao_usu
-    || '-'
-    || exfd.sigla_forma_doc
-    || '-'
-    || exd.ano_emissao
-    || '/'
+  cpou.sigla_orgao_usu || '-'
+    || exfd.sigla_forma_doc || '-'
+    || exd.ano_emissao || '/'
     || LPAD(exd.num_expediente::TEXT, GREATEST(LENGTH(exd.num_expediente::TEXT), 5), '0') = 'LOT-TPD-AAAA/NNNNN' -- EX.: "SEG-OFI-2022/00058"
   AND exmv.conteudo_tp_mov IS NOT NULL
 ORDER BY exmv.id_mov DESC

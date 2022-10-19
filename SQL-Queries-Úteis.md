@@ -135,9 +135,9 @@ ORDER BY exmv.id_mov DESC
 SELECT
   CASE
     WHEN cpc.id_orgao_usu IS NOT NULL THEN 'ÓRGÃO'
-	WHEN cpc.id_lotacao IS NOT NULL THEN 'LOTAÇÃO'
-	WHEN (cpc.id_pessoa IS NULL OR cpc.id_identidade IS NULL) THEN 'USUÁRIO'
-	ELSE 'OUTRO'
+    WHEN cpc.id_lotacao IS NOT NULL THEN 'LOTAÇÃO'
+    WHEN (cpc.id_pessoa IS NULL OR cpc.id_identidade IS NULL) THEN 'USUÁRIO'
+    ELSE 'OUTRO'
   END "Tipo Permissão"
  ,COALESCE(
     dpp.nome_pessoa

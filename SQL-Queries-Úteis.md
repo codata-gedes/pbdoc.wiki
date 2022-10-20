@@ -149,7 +149,12 @@ SELECT
     WHEN (cpc.id_pessoa IS NULL OR cpc.id_identidade IS NULL) THEN COALESCE(cpi1.login_identidade, cpi2.login_identidade)
     ELSE 'OUTRO'
   END "Código"
- ,COALESCE(cpou1.nm_orgao_usu, cpou2.nm_orgao_usu, cpou3.nm_orgao_usu, cpou4.nm_orgao_usu) "Órgão"
+ ,COALESCE(
+    cpou1.nm_orgao_usu
+   ,cpou2.nm_orgao_usu
+   ,cpou3.nm_orgao_usu
+   ,cpou4.nm_orgao_usu
+ ) "Órgão"
  ,CASE
     WHEN cpc.id_sit_configuracao = 1 THEN 'PODE'
     WHEN cpc.id_sit_configuracao = 2 THEN 'NÃO PODE'
@@ -177,7 +182,7 @@ WHERE
     SELECT 1
     FROM cp_servico s
     WHERE s.id_servico = cpc.id_servico
-      AND s.sigla_servico ILIKE 'EXEMPLO_CODIGO_PERMISSAO' -- Ex.: "SIGA-GI-CAD_ORGAO_USUARIO"
+      AND s.sigla_servico ILIKE '%EXEMPLO_CODIGO_PERMISSAO%' -- Ex.: "SIGA-GI-CAD_ORGAO_USUARIO"
   )
   AND cpc.his_dt_fim IS NULL -- PERMISSÃO ATIVA
 GROUP BY

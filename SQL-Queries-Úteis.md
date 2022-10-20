@@ -131,7 +131,6 @@ ORDER BY exmv.id_mov DESC
 #### Buscar usuários/lotações/órgãos com determinada permissão
 
 ```sql
-
 SELECT
   CASE
     WHEN cpc.id_orgao_usu IS NOT NULL THEN 'ÓRGÃO'
@@ -142,14 +141,15 @@ SELECT
  ,COALESCE(
     dpp.nome_pessoa
    ,dpl.nome_lotacao
-   ,cpou.nm_orgao_usu
+   ,cpou1.nm_orgao_usu
  ) "Nome"
- ,COALESCE(
-    cpi1.login_identidade
-   ,cpi2.login_identidade
-   ,dpl.sigla_lotacao
-   ,cpou.acronimo_orgao_usu
- ) "Código"
+ ,CASE
+    WHEN cpc.id_orgao_usu IS NOT NULL THEN cpou1.acronimo_orgao_usu
+    WHEN cpc.id_lotacao IS NOT NULL THEN (cpou2.acronimo_orgao_usu || '/' || dpl.sigla_lotacao)
+    WHEN (cpc.id_pessoa IS NULL OR cpc.id_identidade IS NULL) THEN COALESCE(cpi1.login_identidade, cpi2.login_identidade)
+    ELSE 'OUTRO'
+  END "Código"
+ ,COALESCE(cpou1.nm_orgao_usu, cpou2.nm_orgao_usu, cpou3.nm_orgao_usu, cpou4.nm_orgao_usu) "Órgão"
  ,CASE
     WHEN cpc.id_sit_configuracao = 1 THEN 'PODE'
     WHEN cpc.id_sit_configuracao = 2 THEN 'NÃO PODE'
@@ -166,21 +166,25 @@ FROM cp_configuracao cpc
   LEFT JOIN cp_identidade cpi1 ON cpi1.id_identidade = cpc.id_identidade
   LEFT JOIN dp_pessoa dpp ON dpp.id_pessoa = cpc.id_pessoa
   LEFT JOIN cp_identidade cpi2 ON dpp.id_pessoa = cpi2.id_pessoa
-  LEFT JOIN cp_orgao_usuario cpou ON cpou.id_orgao_usu = cpc.id_orgao_usu
+  LEFT JOIN cp_orgao_usuario cpou1 ON cpou1.id_orgao_usu = cpc.id_orgao_usu
   LEFT JOIN dp_lotacao dpl ON dpl.id_lotacao = cpc.id_lotacao
+  LEFT JOIN cp_orgao_usuario cpou2 ON cpou2.id_orgao_usu = dpl.id_orgao_usu
+  LEFT JOIN cp_orgao_usuario cpou3 ON cpou3.id_orgao_usu = cpi1.id_orgao_usu
+  LEFT JOIN cp_orgao_usuario cpou4 ON cpou4.id_orgao_usu = cpi2.id_orgao_usu
 WHERE
   EXISTS (
     -- QUERY BUSCA SERVIÇO POR SIGLA
     SELECT 1
     FROM cp_servico s
     WHERE s.id_servico = cpc.id_servico
-      AND s.sigla_servico = 'EXEMPLO_CODIGO_PERMISSAO' -- Ex.: "SIGA-GI-CAD_ORGAO_USUARIO"
+      AND s.sigla_servico ILIKE 'EXEMPLO_CODIGO_PERMISSAO' -- Ex.: "SIGA-GI-CAD_ORGAO_USUARIO"
   )
   AND cpc.his_dt_fim IS NULL -- PERMISSÃO ATIVA
 GROUP BY
   "Tipo Permissão"
  ,"Nome"
  ,"Código"
+ ,"Órgão"
  ,"Permissão"
 ORDER BY
   "Nome" ASC

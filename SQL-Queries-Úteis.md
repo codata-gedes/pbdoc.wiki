@@ -168,14 +168,22 @@ SELECT
     ELSE 'N/A'
   END "Permissão"
 FROM cp_configuracao cpc
-  LEFT JOIN cp_identidade cpi1 ON cpi1.id_identidade = cpc.id_identidade
-  LEFT JOIN dp_pessoa dpp ON dpp.id_pessoa = cpc.id_pessoa
-  LEFT JOIN cp_identidade cpi2 ON dpp.id_pessoa = cpi2.id_pessoa
-  LEFT JOIN cp_orgao_usuario cpou1 ON cpou1.id_orgao_usu = cpc.id_orgao_usu
-  LEFT JOIN dp_lotacao dpl ON dpl.id_lotacao = cpc.id_lotacao
-  LEFT JOIN cp_orgao_usuario cpou2 ON cpou2.id_orgao_usu = dpl.id_orgao_usu
-  LEFT JOIN cp_orgao_usuario cpou3 ON cpou3.id_orgao_usu = cpi1.id_orgao_usu
-  LEFT JOIN cp_orgao_usuario cpou4 ON cpou4.id_orgao_usu = cpi2.id_orgao_usu
+  LEFT JOIN cp_identidade cpi1
+    ON cpi1.id_identidade = cpc.id_identidade
+  LEFT JOIN dp_pessoa dpp
+    ON dpp.id_pessoa = cpc.id_pessoa
+  LEFT JOIN cp_identidade cpi2
+    ON dpp.id_pessoa = cpi2.id_pessoa
+  LEFT JOIN cp_orgao_usuario cpou1
+    ON cpou1.id_orgao_usu = cpc.id_orgao_usu
+  LEFT JOIN dp_lotacao dpl
+    ON dpl.id_lotacao = cpc.id_lotacao
+  LEFT JOIN cp_orgao_usuario cpou2
+    ON cpou2.id_orgao_usu = dpl.id_orgao_usu
+  LEFT JOIN cp_orgao_usuario cpou3
+    ON cpou3.id_orgao_usu = cpi1.id_orgao_usu
+  LEFT JOIN cp_orgao_usuario cpou4
+    ON cpou4.id_orgao_usu = cpi2.id_orgao_usu
 WHERE
   EXISTS (
     -- QUERY BUSCA SERVIÇO POR SIGLA

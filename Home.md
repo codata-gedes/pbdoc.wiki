@@ -153,6 +153,7 @@ psql -h localhost -p 5432 -U postgres -d pbdoc -f dumpfile.sql
 
 - Restauração de _DUMP_ binário a partir do comando `pg_restore`:
 ```sh
+# O parâmetro -j refere-se à quantidade de jobs e depende da disponibilidade de núcleos da CPU: aqui utilizando 4 como um padrão
 pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dmp
 ```
 
@@ -167,3 +168,9 @@ CREATE SCHEMA sigawf;
 ```sql
 ALTER ROLE postgres SET search_path TO "corporativo", "siga", "sigawf", "public";
 ```
+
+#### PgAdmin4
+
+- Uma alternativa para gerenciamento de bancos de dados via UI é utilizar o https://www.pgadmin.org/download;
+- Os procedimentos para instalação via APT em distribuições baseadas no Ubuntu estão aqui https://www.pgadmin.org/download/pgadmin-4-apt
+

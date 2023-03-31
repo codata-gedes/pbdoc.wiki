@@ -202,3 +202,91 @@ GROUP BY
 ORDER BY
   "Nome" ASC
 ```
+
+#### [INCONSISTÊNCIA] [BANCO] Fechar todas as identidades para pessoas antigas e criar uma nova para a pessoa mais nova e ativa:
+
+```sql
+-- IDENTIFICAR TODAS AS PESSOAS QUE TEM IDENTIDADE NOVA FECHADA, MAS COM ALGUMA ANTIGA ABERTA
+WITH
+"id_iniciais_pessoas_com_alguma_identidade_antiga_aberta" AS (
+  SELECT dpp.id_pessoa_inicial "id_inicial"
+  FROM dp_pessoa dpp
+  WHERE
+    dpp.data_fim_pessoa IS NULL
+    AND EXISTS (
+      SELECT 1
+      FROM cp_identidade cpi
+      WHERE cpi.his_dt_fim IS NULL
+        AND cpi.id_pessoa = dpp.id_pessoa_inicial
+        AND cpi.id_pessoa <> dpp.id_pessoa
+    )
+),
+"identidades_fechadas" AS (
+  -- FECHA TODAS AS IDENTIDADES ANTIGAS DOS USUÁRIOS INCONSISTENTES
+  UPDATE cp_identidade SET
+    his_idc_fim = 2
+   ,his_dt_fim = NOW()
+   ,his_ativo = 0
+  WHERE
+    his_dt_fim IS NULL
+    AND id_pessoa IN (
+      -- SELECIONE TODAS AS PESSOAS QUE O ID INICIAL ESTEJA ENTRE OS COM IDENTIDADE ABERTA ANTIGA
+      SELECT dpp.id_pessoa
+      FROM dp_pessoa dpp
+      WHERE
+        dpp.id_pessoa_inicial IN (
+          SELECT id_inicial
+          FROM "id_iniciais_pessoas_com_alguma_identidade_antiga_aberta"
+        )
+    )
+  RETURNING *
+)
+INSERT INTO cp_identidade (
+  id_identidade
+ ,id_tp_identidade
+ ,id_pessoa
+ ,data_criacao_identidade
+ ,data_expiracao_identidade
+ ,data_cancelamento_identidade
+ ,id_orgao_usu
+ ,login_identidade
+ ,senha_identidade
+ ,senha_identidade_cripto
+ ,senha_identidade_cripto_sinc
+ ,his_id_ini
+ ,his_dt_ini
+ ,his_idc_ini
+ ,his_dt_fim
+ ,his_idc_fim
+ ,his_ativo
+ ,pin_identidade
+)
+SELECT
+  nextval('cp_identidade_id_identidade_seq') -- id_identidade
+ ,cpif.id_tp_identidade
+ ,(
+    SELECT MAX(id_pessoa)
+    FROM dp_pessoa dpp
+    WHERE dpp.id_pessoa_inicial = (
+      SELECT dpp_inicial.id_pessoa_inicial
+      FROM dp_pessoa dpp_inicial
+      WHERE dpp_inicial.id_pessoa = cpif.id_pessoa
+    )
+  ) -- cpif.id_pessoa
+ ,NOW() -- cpif.data_criacao_identidade
+ ,NULL -- cpif.data_expiracao_identidade
+ ,NULL -- cpif.data_cancelamento_identidade
+ ,cpif.id_orgao_usu
+ ,cpif.login_identidade
+ ,cpif.senha_identidade
+ ,NULL -- cpif.senha_identidade_cripto
+ ,NULL -- cpif.senha_identidade_cripto_sinc
+ ,cpif.his_id_ini
+ ,NOW() -- cpif.his_dt_ini
+ ,2 -- cpif.his_idc_ini
+ ,NULL -- cpif.his_dt_fim
+ ,NULL -- cpif.his_idc_fim
+ ,1 -- cpif.his_ativo
+ ,NULL -- cpif.pin_identidade
+FROM identidades_fechadas cpif
+```

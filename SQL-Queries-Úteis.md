@@ -290,3 +290,29 @@ SELECT
  ,NULL -- cpif.pin_identidade
 FROM identidades_fechadas cpif
 ```
+
+#### [BANCO] Remover registros de documentos corrompidos.
+
+dada a lista de `id_doc` de documentos, aplicar as queries abaixo na mesma ordem.
+
+```sql
+DELETE FROM cp_marca WHERE id_ref IN (
+ SELECT id_mobil
+ FROM ex_mobil
+ WHERE id_doc IN (ids)
+);
+
+DELETE FROM ex_movimentacao WHERE id_mobil IN (
+ SELECT id_mobil
+ FROM ex_mobil
+ WHERE id_doc IN (ids)
+);
+
+DELETE FROM ex_mobil WHERE id_doc IN (ids);
+
+DELETE FROM ex_documento WHERE id_doc IN (ids);
+
+```
+
+
+

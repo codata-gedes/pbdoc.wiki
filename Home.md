@@ -56,6 +56,59 @@ Copiar as chaves para o `standalone.xml` nas seguintes propriedades:
 - `siga.recaptcha.key`
 - `siga.recaptcha.pwd`
 
+### Maven
+
+configurar o `settings.xml` do maven
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0  https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+   <servers>
+      <server>
+         <id>nexus-codata</id>
+      </server>
+   </servers>
+
+   <mirrors>
+      <mirror>
+         <id>codata</id>
+         <name>CODATA Public Repository</name>
+         <url>https://nexus.codata.pb.gov.br/repository/maven-public/</url>
+         <mirrorOf>*</mirrorOf>
+      </mirror>
+   </mirrors>
+   
+   <profiles>
+      <profile>
+         <id>enable-snapshots</id>
+         <activation>
+            <activeByDefault>true</activeByDefault>
+         </activation>
+         <repositories>
+            <repository>
+               <id>codata-public-with-snapshots</id>
+               <name>CODATA Public Repository</name>
+               <url>https://nexus.codata.pb.gov.br/repository/maven-public/</url>
+               <releases>
+                  <enabled>true</enabled>
+               </releases>
+               <snapshots>
+                  <enabled>true</enabled>
+                  <updatePolicy>always</updatePolicy>
+               </snapshots>
+            </repository>
+            <repository>
+               <id>central</id>
+               <url>http://central.maven.org/maven2/</url>
+            </repository>
+         </repositories>
+      </profile>
+   </profiles>
+</settings>
+```
+
 ### IDE
 
 - [Eclipse 2021‑03 R](https://www.eclipse.org/downloads/packages/release/2021-03/r/eclipse-ide-enterprise-java-and-web-developers)

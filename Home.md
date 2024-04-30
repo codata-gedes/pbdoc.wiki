@@ -138,26 +138,39 @@ Garantir que as propriedades `hibernate.show_sql` e `hibernate.format_sql` estã
 docker run --restart always -p 5432:5432 --shm-size 256m --name postgres-12 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d postgres:12-alpine
 ```
 
-- **IMPORTANTE: Etapas abaixo só são necessárias para novas instalações do sistema (PBdoc zerado). Em desenvolvimento, por padrão, utilizamos um _DUMP_ de produção que já vem com tudo configurado.**
+- Acessar PostgreSQL do container docker.
 
-- Criar um banco de dados no PostgreSQL. Em desenvolvimento utilizamos o nome `pbdoc`;
+```sh
+docker exec -it postgres-12 bash
+```
 
+```sh
+psql -U postgres
+```
+
+- Criar um banco de dados. Em desenvolvimento utilizamos o nome `pbdoc`;
 ```sql
 CREATE DATABASE pbdoc;
 ```
 
-- Restauração de _DUMP_ SQL a partir do comando `psql`:
-```sh
-psql -h localhost -p 5432 -U postgres -d pbdoc -f dumpfile.sql
-```
+- Em desenvolvimento, por padrão, utilizamos um _DUMP_ de produção que já vem com tudo configurado.
 
-- Restauração de _DUMP_ binário a partir do comando `pg_restore`:
-```sh
-# O parâmetro -j refere-se à quantidade de jobs e depende da disponibilidade de núcleos da CPU: aqui utilizando 4 como um padrão
-pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dmp
-```
+  - copiar dump para o container
+  ```sh
+  docker cp  dumpfile.dump postgres-12:/
+  ```
 
-- Dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação (se for inicializar a aplicação sem _DUMP_:
+  - Restauração de _DUMP_ SQL a partir do comando `psql`:
+  ```sh
+  psql -h localhost -p 5432 -U postgres -d pbdoc -f dumpfile.sql
+  ```
+  - Restauração de _DUMP_ binário a partir do comando `pg_restore`:
+  > O parâmetro -j refere-se à quantidade de jobs e depende da disponibilidade de núcleos da CPU: aqui utilizando 4 como um padrão
+  ```sh
+  pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dmp
+  ```
+
+- Se for inicializar a aplicação sem _DUMP_, dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação 
 ```sql
 CREATE SCHEMA corporativo;
 CREATE SCHEMA siga;

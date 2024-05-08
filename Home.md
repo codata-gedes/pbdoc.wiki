@@ -58,7 +58,7 @@ Copiar as chaves para o `standalone.xml` nas seguintes propriedades:
 
 ### Maven
 
-configurar o `settings.xml` do maven
+Configurar o `settings.xml` do maven para incluir o nexus da codata.
 
 ```xml
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
@@ -108,6 +108,10 @@ configurar o `settings.xml` do maven
    </profiles>
 </settings>
 ```
+### Setup para recursos dinâmicos
+
+Para servir imagens dinamicamente, foi adotado como default o path `/opt/pbdoc/imagens`. Então, é preciso criar tais pastas. 
+- OBS: o path pode ser alterado via propriedade `siga.base.imagem` do [standalone.xml](https://github.com/codata-gedes/pbdoc/wiki/standalone.xml)
 
 ### IDE
 

@@ -50,6 +50,13 @@ UPDATE cp_identidade
 SET senha_identidade = 'e10adc3949ba59abbe56e057f20f883e' -- HASH MD5 DE '123456'
 ```
 
+```sql
+-- Script padrão para banco de homologação com senha utilizada pelo PDS:
+
+UPDATE cp_identidade
+SET senha_identidade = '438504a66514500d00314df6bd4cb2c4' -- HASH MD5 DE 'c0d4t4-pbd0c-hml'
+```
+
 #### Buscar Documento pelo seu código interno `LOT-TPD-AAAA/NNNNN`
 
 ```sql

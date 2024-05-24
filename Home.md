@@ -115,7 +115,7 @@ Para servir imagens dinamicamente, foi adotado como default o path `/opt/pbdoc/i
 
 ### IDE
 
-- [Eclipse 2021‑03 R](https://www.eclipse.org/downloads/packages/release/2021-03/r/eclipse-ide-enterprise-java-and-web-developers)
+- [Eclipse 2022‑12 R](https://www.eclipse.org/downloads/packages/release/2022-12/r/eclipse-ide-enterprise-java-and-web-developers)
 
 #### Alterar valores de configuração no `eclipse.ini`:
 Argumento `-vm` apontando para a JDK 11 (por padrão, o Eclipse vem apontando pra uma JRE e precisa ser alterado para JDK)
@@ -142,6 +142,11 @@ Argumentos `-Xms` e `-Xmx`
 ![Configuração local padrão](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-2.png)
 
 ![Configuração da instância com JDK 8](https://raw.githubusercontent.com/codata-gedes/pbdoc-assets/main/eclipse-new-server-install-redhar-jboss-7.2-adapter-3.png)
+
+#### Connector "build-helper" pro Plugin Maven do Eclipse
+
+Acessar: Window > Preferences > Maven > Discovery e clicar no botão "Open Catalog".
+Instalar o connector "build-helper" que adiciona as classes geradas em "target/generated-sources/java" ao classpath do projeto.
 
 #### Alterando parâmetros de utilização de memória na execução do JBoss
 

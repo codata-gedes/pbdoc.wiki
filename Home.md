@@ -229,7 +229,7 @@ CREATE DATABASE pbdoc;
   - Restauração de _DUMP_ binário a partir do comando `pg_restore`:
   > O parâmetro -j refere-se à quantidade de jobs e depende da disponibilidade de núcleos da CPU: aqui utilizando 4 como um padrão
   ```sh
-  pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dmp
+  pg_restore -h localhost -p 5432 -U postgres -j 4 -d pbdoc dumpfile.dump -v
   ```
 
 - Se for inicializar a aplicação sem _DUMP_, dentro do banco `pbdoc`, executar o seguinte script para garantir a criação dos _schemas_ utilizados pela aplicação 

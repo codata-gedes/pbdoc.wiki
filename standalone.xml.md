@@ -53,8 +53,8 @@ JBoss EAP 7.2 `standalone.xml` PBdoc:
         <property name="siga.cabecalho.logo" value="/siga/imagens/pbdoc-b.png"/>
         <property name="siga.doc.acesso.limitado" value="true" />
         <property name="sigaex.modelos.cabecalho.brasao" value="contextpath/imagens/paraiba.png"/>
-        <property name="sigaex.modelos.cabecalho.titulo" value="Paraíba"/>
-        <property name="sigaex.modelos.cabecalho.subtitulo" value="Governo do Estado"/>
+        <property name="sigaex.modelos.cabecalho.titulo" value="ESTADO DA PARAÍBA"/>
+        <property name="sigaex.modelos.cabecalho.subtitulo" value="GOVERNO DO ESTADO"/>
         <property name="sigaex.pdf.visualizador" value="default" />
         <property name="siga.relat.brasao" value="paraiba.png"/>
         <property name="siga.relat.titulo" value="PBdoc"/>

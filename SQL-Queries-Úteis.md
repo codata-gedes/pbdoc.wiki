@@ -386,3 +386,25 @@ p.cpf_pessoa = 08396206406
 order by p.data_fim_pessoa desc nulls last
 
 ```
+
+#### [BANCO] Exemplo de inserção de usuário em lotação
+
+```sql
+
+WITH next_id AS (
+    SELECT nextval('corporativo.dp_pessoa_id_pessoa_seq') AS id_pessoa
+)
+INSERT INTO corporativo.dp_pessoa (
+    id_pessoa, data_ini_pessoa, cpf_pessoa, nome_pessoa, data_nasc_pessoa,
+    matricula, id_lotacao, id_cargo, sesb_pessoa, email_pessoa,
+    situacao_funcional_pessoa, id_orgao_usu, ide_pessoa, id_pessoa_inicial,
+    nome_exibicao, visivel_tramitacao, tramitar_outros_orgaos
+)
+SELECT
+    id_pessoa, '2024-03-22 13:21:08.654000 +00:00', 9552292433, 'ANDERSON MARINHO PONTES DE BARROS', '1991-06-19 03:00:00.000000 +00:00',
+    id_pessoa + 10000, 20428, 14912, 'COD', 'anderson.barros@codata.pb.gov.br',
+    '1', 190401, id_pessoa + 10000, id_pessoa,
+    'ANDERSON MARINHO PONTES DE BARROS', true, true
+FROM next_id;
+
+```

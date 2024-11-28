@@ -332,7 +332,7 @@ where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV')
 
 ```
 
-#### [BANCO] Exemplo de remoção de registros de usuários duplicados.
+#### [BANCO] Exemplo de remoção de registro de usuário duplicado.
 
 ```sql
 

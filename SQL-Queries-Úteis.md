@@ -331,3 +331,30 @@ UPDATE corporativo.dp_lotacao SET data_fim_lot = '2024-10-21 23:59:00'::date
 where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV')
 
 ```
+
+#### [BANCO] Exemplo de remoção de registros de usuários duplicados.
+
+```sql
+
+-- Lista as pessoas da matricula PCV46188
+select id_pessoa, data_ini_pessoa, data_fim_pessoa from corporativo.dp_pessoa where sesb_pessoa = 'PCV' and matricula = '46188';
+
+-- ATENÇÃO! Só Executar o script abaixo se a listagem acima retornar DOIS registros ativos (dt_fim_pessoa = null)
+-- Obtém a menor data_ini_pessoa (data de cadastro) de DP_Pessoa da matricula PCV6188.  
+-- A ideia é desabilitar o registro com a data de cadastro mais antiga
+WITH MinData AS (
+    SELECT MIN(data_ini_pessoa) as min_data
+    FROM corporativo.dp_pessoa
+    WHERE sesb_pessoa = 'PCV'
+    AND matricula = '46188'
+    AND data_fim_pessoa IS NULL
+)
+--  Desabilita o registro encontrado  com a data de hoje
+UPDATE corporativo.dp_pessoa
+SET data_fim_pessoa = current_date
+FROM MinData
+WHERE data_ini_pessoa = MinData.min_data
+AND sesb_pessoa = 'PCV'
+AND matricula = '46188';
+
+```

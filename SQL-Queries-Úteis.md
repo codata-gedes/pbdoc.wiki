@@ -358,3 +358,31 @@ AND sesb_pessoa = 'PCV'
 AND matricula = '46188';
 
 ```
+#### [BANCO] Exemplo de auditória de inativação de um usuário
+
+```sql
+
+select distinct 
+p.his_idc_fim id_usuario_que_cancelou,
+p.data_fim_pessoa,
+p.id_pessoa, 
+ip.login_identidade,
+i.id_pessoa id_pessoa_alterou,
+pp.nome_pessoa as nome_pessoa_que_alterou,
+p.* from corporativo.dp_pessoa p
+
+	join corporativo.cp_identidade i
+	on i.id_identidade = p.his_idc_fim
+
+	join corporativo.cp_identidade ip
+	on ip.id_pessoa = p.id_pessoa
+
+	join corporativo.dp_pessoa pp
+	on pp.id_pessoa = i.id_pessoa
+	
+where
+p.cpf_pessoa = 08396206406
+-- and  p.his_idc_fim is not null -- = 165239
+order by p.data_fim_pessoa desc nulls last
+
+```

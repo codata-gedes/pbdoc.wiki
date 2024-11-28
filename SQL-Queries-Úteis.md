@@ -321,5 +321,13 @@ DELETE FROM ex_documento WHERE id_doc IN (ids);
 
 ```
 
+#### [BANCO] Exemplo de inativação de lotação setando a data data fim.
 
+```sql
+select * from corporativo.dp_lotacao
+where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV')
 
+UPDATE corporativo.dp_lotacao SET data_fim_lot = '2024-10-21 23:59:00'::date
+where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV')
+
+```

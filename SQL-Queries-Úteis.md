@@ -408,3 +408,24 @@ SELECT
 FROM next_id;
 
 ```
+
+#### [BANCO] Exemplo de correção de páginação de um processo
+
+```sql
+
+-- Verificação dos documentos envolvidos
+select * from siga.ex_documento ed where id_doc = 6054716;
+select * from siga.ex_movimentacao em;
+select * from siga.ex_mobil em where id_doc = 6054716;
+
+-- Atualização da paginação
+UPDATE siga.ex_mobil
+SET dnm_num_primeira_pagina = CASE
+   WHEN id_mobil = 11696389 THEN 1
+   WHEN id_mobil = 12181049 THEN 32
+   WHEN id_mobil = 12271938 THEN 259
+   ELSE dnm_num_primeira_pagina
+END
+WHERE id_mobil IN (11696389, 12181049, 12271938);
+
+```

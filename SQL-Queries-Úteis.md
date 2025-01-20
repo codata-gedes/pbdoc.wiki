@@ -29,6 +29,12 @@ $ echo -n '123456' | md5sum | cut -d' ' -f1
 
 # e10adc3949ba59abbe56e057f20f883e
 ```
+- Assumindo que o usúario "postgres" é o usuário de acesso ao sistema, executar:
+
+```sql
+ALTER ROLE <usuario-aplicacao> SET search_path TO "corporativo", "siga", "sigawf", "public";
+ALTER ROLE <usuario-de-quem-ta-executando-o-script> SET search_path TO "corporativo", "siga", "sigawf", "public"; -- Desconecta e conecta de novo para pegar a atualização do usuário
+```
 
 - SQL para atualizar hashes das senhas no banco de dados (por código)
 

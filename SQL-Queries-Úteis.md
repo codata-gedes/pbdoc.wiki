@@ -435,3 +435,33 @@ END
 WHERE id_mobil IN (11696389, 12181049, 12271938);
 
 ```
+
+#### [BANCO] Remoção da marca de urgência do documento (Inserir o ID do documento em ID_DOC)
+
+```sql
+
+DELETE FROM corporativo.cp_marca 
+WHERE id_mov IN (
+    SELECT id_mov FROM siga.ex_movimentacao 
+    WHERE id_mobil IN (
+        SELECT id_mobil FROM siga.ex_mobil 
+        WHERE id_doc = ID_DOC 
+        AND id_tipo_mobil = 1
+    ) 
+    AND id_tp_mov = 62 
+    AND id_marcador = 1000
+) 
+AND id_marcador = 1000;
+
+DELETE FROM siga.ex_movimentacao 
+WHERE id_mov IN (
+    SELECT id_mov FROM siga.ex_movimentacao 
+    WHERE id_mobil IN (
+        SELECT id_mobil FROM siga.ex_mobil 
+        WHERE id_doc = ID_DOC
+        AND id_tipo_mobil = 1
+    ) 
+    AND id_tp_mov = 62 
+    AND id_marcador = 1000
+
+```

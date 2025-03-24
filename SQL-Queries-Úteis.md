@@ -327,15 +327,18 @@ DELETE FROM ex_documento WHERE id_doc IN (ids);
 
 ```
 
-#### [BANCO] Exemplo de inativação de lotação setando a data data fim.
+#### [BANCO] Exemplo de inativação de lotação setando a data data fim com d-1
 
 ```sql
-select * from corporativo.dp_lotacao
-where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV')
-
-UPDATE corporativo.dp_lotacao SET data_fim_lot = '2024-10-21 23:59:00'::date
-where sigla_lotacao IN ('BM4', 'BM6', 'LOC-ESCRIT', 'JUD-OUV') and data_fim_lot is null;
-
+UPDATE corporativo.dp_lotacao SET data_fim_lot = (CURRENT_DATE - INTERVAL '1 day')::timestamp + INTERVAL '23:59:00'
+where id_lotacao in (
+SELECT lot.id_lotacao
+FROM corporativo.dp_lotacao lot
+LEFT JOIN corporativo.cp_orgao_usuario o on o.id_orgao_usu = lot.id_orgao_usu
+WHERE lot.sigla_lotacao = '10BPM' -- sigla da lotacao
+AND o.sigla_orgao_usu = 'CPM' -- nome do orgao
+AND lot.data_fim_lot is null
+)
 ```
 
 #### [BANCO] Exemplo de remoção de registro de usuário duplicado.

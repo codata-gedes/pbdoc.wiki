@@ -467,9 +467,11 @@ WHERE id_mov IN (
     AND id_tp_mov = 62 
     AND id_marcador = 1000
 );
+```
 
 #### [BANCO] Exemplo de remoção da marca de assinatura de anexo
 
+```sql
 DELETE FROM siga.ex_movimentacao
 WHERE id_mov = 60694978;
 

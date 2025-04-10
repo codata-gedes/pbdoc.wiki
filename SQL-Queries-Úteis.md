@@ -466,5 +466,5 @@ WHERE id_mov IN (
     ) 
     AND id_tp_mov = 62 
     AND id_marcador = 1000
-
+);
 ```

@@ -478,3 +478,16 @@ WHERE id_mov = 60694978;
 DELETE FROM corporativo.cp_marca
 WHERE id_marca = 91735475;
 ```
+
+#### [BANCO] Exemplo de remoção da marca A Devolver / Aguardando Devolução
+
+```sql
+DELETE FROM corporativo.cp_marca
+WHERE id_ref = 4205134
+  AND id_mov = 18105539;
+
+UPDATE siga.ex_movimentacao
+SET dt_fim_mov = NULL
+WHERE id_mobil = 4205134
+  AND dt_fim_mov IS NOT NULL;
+```

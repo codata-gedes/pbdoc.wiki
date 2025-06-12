@@ -496,7 +496,7 @@ WHERE id_mobil = 4205134
 
 ```sql
 UPDATE corporativo.cp_identidade
-SET his_dt_fim = now()
+SET his_dt_fim = now()  -- Agora atualiza para a data atual, caso queira colocar outra data é só alterar o now()
 WHERE login_identidade = 'PBS121154'
   AND his_dt_fim IS NULL
   AND id_pessoa <> (

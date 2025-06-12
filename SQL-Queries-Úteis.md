@@ -491,3 +491,19 @@ SET dt_fim_mov = NULL
 WHERE id_mobil = 4205134
   AND dt_fim_mov IS NOT NULL;
 ```
+
+#### [BANCO] Script genérico para remoção de usuário ativos duplicados. Obs: Alterar usuário.
+
+```sql
+UPDATE corporativo.cp_identidade
+SET his_dt_fim = now()
+WHERE login_identidade = 'PBS121154'
+  AND his_dt_fim IS NULL
+  AND id_pessoa <> (
+    SELECT id_pessoa
+    FROM corporativo.cp_identidade
+    WHERE login_identidade = 'PBS121154'
+    ORDER BY data_criacao_identidade DESC
+    LIMIT 1
+  );
+```

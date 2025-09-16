@@ -507,3 +507,29 @@ WHERE login_identidade = 'PBS121154'
     LIMIT 1
   );
 ```
+#### [BANCO] Script para atualização de email para todos os registros do CPF
+
+```sql
+update corporativo.dp_pessoa set email_pessoa = 'pfernandesv@gmail.com' where cpf_pessoa = 70008288461
+```
+
+#### [BANCO] Exemplo de remoção de registros no PDS
+
+```sql
+DELETE FROM arquivo a
+WHERE a.formulario_id IN (
+  SELECT f.id
+  FROM formulario f
+  WHERE f.codigo IN ('PDS-CAP-2025/13476','PDS-CAP-2025/06922','PDS-CAP-2024/05653','PDS-CAP-2024/05657','PDS-CAP-2024/04811','PDS-CAP-2024/04542','PDS-CAP-2024/04533','PDS-CAP-2024/00098','PDS-CAP-2025/46498','PDS-CAP-2025/30367','PDS-CAP-2024/02103','PDS-CAP-2024/00705','PDS-CAP-2024/00140')
+);
+
+DELETE FROM formulario_evento fe
+WHERE fe.formulario_id IN (
+  SELECT f.id
+  FROM formulario f
+  WHERE f.codigo IN ('PDS-CAP-2025/13476','PDS-CAP-2025/06922','PDS-CAP-2024/05653','PDS-CAP-2024/05657','PDS-CAP-2024/04811','PDS-CAP-2024/04542','PDS-CAP-2024/04533','PDS-CAP-2024/00098','PDS-CAP-2025/46498','PDS-CAP-2025/30367','PDS-CAP-2024/02103','PDS-CAP-2024/00705','PDS-CAP-2024/00140')
+);
+
+DELETE FROM formulario f
+WHERE f.codigo IN ('PDS-CAP-2025/13476','PDS-CAP-2025/06922','PDS-CAP-2024/05653','PDS-CAP-2024/05657','PDS-CAP-2024/04811','PDS-CAP-2024/04542','PDS-CAP-2024/04533','PDS-CAP-2024/00098','PDS-CAP-2025/46498','PDS-CAP-2025/30367','PDS-CAP-2024/02103','PDS-CAP-2024/00705','PDS-CAP-2024/00140');
+```

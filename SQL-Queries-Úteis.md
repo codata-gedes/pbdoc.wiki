@@ -492,7 +492,7 @@ WHERE id_mobil = 4205134
   AND dt_fim_mov IS NOT NULL;
 ```
 
-#### [BANCO] Script genérico para remoção de usuário ativos duplicados. Obs: Alterar usuário.
+#### [BANCO] Script genérico para remoção de logins ativos duplicados. Obs: Alterar usuário.
 
 ```sql
 UPDATE corporativo.cp_identidade

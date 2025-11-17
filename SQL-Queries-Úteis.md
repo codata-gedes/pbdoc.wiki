@@ -479,7 +479,7 @@ DELETE FROM corporativo.cp_marca
 WHERE id_marca = 91735475;
 ```
 
-#### [BANCO] Exemplo de remoção da marca A Devolver / Aguardando Devolução
+#### [BANCO] Remoção de marcas A Devolver / Aguardando Devolução
 
 ```sql
 -- Remove todas as marcas associadas às movimentações com data fim

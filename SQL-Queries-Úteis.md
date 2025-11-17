@@ -482,13 +482,18 @@ WHERE id_marca = 91735475;
 #### [BANCO] Exemplo de remoção da marca A Devolver / Aguardando Devolução
 
 ```sql
-DELETE FROM corporativo.cp_marca
-WHERE id_ref = 4205134
-  AND id_mov = 18105539;
+-- Remove todas as marcas associadas às movimentações com data fim
+DELETE FROM corporativo.cp_marca m
+USING siga.ex_movimentacao mv
+WHERE m.id_ref = :idProcesso
+  AND mv.id_mobil = :idProcesso
+  AND mv.dt_fim_mov IS NOT NULL
+  AND m.id_mov = mv.id_mov;
 
+-- Atualiza todas as movimentações de uma vez
 UPDATE siga.ex_movimentacao
 SET dt_fim_mov = NULL
-WHERE id_mobil = 4205134
+WHERE id_mobil = :idProcesso
   AND dt_fim_mov IS NOT NULL;
 ```
 

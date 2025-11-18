@@ -538,3 +538,10 @@ WHERE fe.formulario_id IN (
 DELETE FROM formulario f
 WHERE f.codigo IN ('PDS-CAP-2025/13476','PDS-CAP-2025/06922','PDS-CAP-2024/05653');
 ```
+
+#### [BANCO] Remoção de anexo assinado
+
+```sql
+delete from siga.ex_movimentacao where id_mov_ref = 78330857
+delete from siga.ex_movimentacao where id_mov = 78330857
+```

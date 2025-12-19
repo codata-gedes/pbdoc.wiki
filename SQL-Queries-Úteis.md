@@ -545,3 +545,29 @@ WHERE f.codigo IN ('PDS-CAP-2025/13476','PDS-CAP-2025/06922','PDS-CAP-2024/05653
 delete from siga.ex_movimentacao where id_mov_ref = 78330857
 delete from siga.ex_movimentacao where id_mov = 78330857
 ```
+
+#### [BANCO] Exemplo de inativação de lotações em lote
+
+```sql
+BEGIN;
+
+UPDATE corporativo.dp_lotacao l
+SET data_fim_lot = NOW()
+WHERE l.sigla_lotacao IN (
+    'CPL','CPLPC','CPLOBRAS','DAL1DIVEC','AGGMR','EM5','EM8','GATE',
+    'GEOSAC','9CIPM','9CIPM2PEL','9CIPM3PEL','9CIPMCORGS','9CIPMCPU',
+    '9CIPMFT','9CIPMGABCMT','9CIPMGABSCMT','9CIPMP1','9CIPMP3',
+    '9CIPMP4','9CIPMP5','9CIPMSEMOTO','COA','COAGABCMT','COAGABSCMT',
+    'EM2','EM2COORD','EM2COORDADJ','DRIM','DRI-I','DRI-II','DRI-III',
+    'SAADM','SANA','EM2SEMOTO','SRCD','STI','EM2SEFID','EM2TESOU',
+    'EM2ALMOX','EM2CORGS','DSAS','GABDSAS','GABVICEDSAS','DSAS1',
+    'DSASALMOX','CAPSCG','CAPSJP','CAPSPATOS','CASO','CPC',
+    'DSASCORGS','DSAS1AM','DSAS1NAE','DSAS1NIS','DSAS1NRSI',
+    'DSAS1SAME','DSAS3','INSPSAUDE','DSAS5DE','DSAS7','DSAS7SGP',
+    'JME','JADE','NFISIO','DSASPAT','DSASSEMOTO','DSASTESOU'
+)
+AND l.data_fim_lot IS NULL;
+
+COMMIT;
+
+```

@@ -546,7 +546,7 @@ delete from siga.ex_movimentacao where id_mov_ref = 78330857
 delete from siga.ex_movimentacao where id_mov = 78330857
 ```
 
-#### [BANCO] Exemplo de inativação de lotações em lote
+#### [BANCO] Exemplo de inativação de lotações em lote de um orgão específico.
 
 ```sql
 BEGIN;
@@ -566,6 +566,7 @@ WHERE l.sigla_lotacao IN (
     'DSAS1SAME','DSAS3','INSPSAUDE','DSAS5DE','DSAS7','DSAS7SGP',
     'JME','JADE','NFISIO','DSASPAT','DSASSEMOTO','DSASTESOU'
 )
+AND l.id_orgao_usu = 150001
 AND l.data_fim_lot IS NULL;
 
 COMMIT;
